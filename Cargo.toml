@@ -1,0 +1,35 @@
+[package]
+name = "format-mp3"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+description = "Format MP3 ID3 artist and title tags using Spanish orthography rules."
+readme = "README.md"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+id3 = "1"
+regex = "1"
+walkdir = "2"
+
+[package.metadata.deb]
+maintainer = "rolodoom <rolando@triclick.co>"
+copyright = "2026, rolodoom"
+extended-description = """
+Format MP3 ID3 artist and title tags using Spanish orthography rules.
+"""
+depends = "$auto"
+section = "sound"
+priority = "optional"
+assets = [
+  [
+    "target/release/format-mp3",
+    "usr/bin/format-mp3",
+    "755",
+  ],
+  [
+    "README.md",
+    "usr/share/doc/format-mp3/README.md",
+    "644",
+  ],
+]
